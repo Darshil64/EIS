@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="report-container">
+  <h1>All Reports</h1>
+  <p>View and analyze your security scan history</p>
+
+  <div class="report-cards">
+    {% for report in reports %}
+    <div class="report-card">
+      <div class="report-header">
+        <span class="icon">📄</span>
+        <span class="scan-id">Scan #{{ report.id }}</span>
+      </div>
+
+      <div class="report-body">
+        <h3>{{ report.date }}</h3>
+        <p>Security assessment report</p>
+
+        <h1 class="score" style="color: {{ report.color }};">{{ report.score }}%</h1>
+        <p><span class="trend">{{ report.trend }}</span></p>
+        <p>Compliance Score</p>
+
+        <div class="risk-tags">
+          <span class="tag high">{{ report.high }} High</span>
+          <span class="tag med">{{ report.medium }} Med</span>
+          <span class="tag low">{{ report.low }} Low</span>
+        </div>
+
+        <button class="view-btn" onclick="window.location.href='{{ url_for('dashboard') }}'">
+          View Full Report
+        </button>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

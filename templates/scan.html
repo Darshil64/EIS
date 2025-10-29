@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="scan-container">
+  <h1>New AWS Security Scan</h1>
+  <p>Configure your AWS credentials and select services to analyze</p>
+
+  <div class="scan-form">
+    <h2>AWS Configuration</h2>
+    <p>Enter your AWS credentials to perform a security assessment</p>
+
+    <form method="POST">
+      <label>AWS Access Key ID</label>
+      <input type="text" name="access_key" placeholder="AKIAIOSFODNN7EXAMPLE" required>
+
+      <label>AWS Secret Access Key</label>
+      <input type="password" name="secret_key" placeholder="wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY" required>
+
+      <label>AWS Region</label>
+      <select name="region" required>
+        <option value="">Select a region</option>
+        <option value="us-east-1">US East (N. Virginia)</option>
+        <option value="us-west-2">US West (Oregon)</option>
+        <option value="ap-south-1">Asia Pacific (Mumbai)</option>
+        <option value="eu-west-1">Europe (Ireland)</option>
+      </select>
+
+      <label>Select AWS Services to Scan</label>
+      <div class="checkbox-group">
+        <label><input type="checkbox" name="services" value="S3" checked> Amazon S3 (Simple Storage Service)
+          <span class="desc">Bucket policies, encryption</span>
+        </label>
+
+        <label><input type="checkbox" name="services" value="EC2" checked> Amazon EC2 (Elastic Compute Cloud)
+          <span class="desc">Security groups, instances</span>
+        </label>
+
+        <label><input type="checkbox" name="services" value="IAM" checked> AWS IAM (Identity and Access Management)
+          <span class="desc">Users, roles, policies</span>
+        </label>
+
+        <label><input type="checkbox" name="services" value="RDS"> Amazon RDS (Relational Database Service)
+          <span class="desc">Database security</span>
+        </label>
+
+        <label><input type="checkbox" name="services" value="VPC"> Amazon VPC (Virtual Private Cloud)
+          <span class="desc">Network configuration</span>
+        </label>
+      </div>
+
+      <button type="submit" class="start-btn">
+        <span>🔍</span> Start Scan
+      </button>
+    </form>
+  </div>
+</div>
+{% endblock %}

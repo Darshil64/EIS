@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+</head>
+<body>
+
+  <nav class="navbar">
+  <div class="navbar-container">
+    <div class="navbar-left">
+      <a href="{{ url_for('home') }}" class="logo">CSPM Analyzer</a>
+    </div>
+
+    <div class="navbar-right">
+      <ul class="nav-links">
+        {% if session.get('username') %}
+          <li><a href="{{ url_for('dashboard') }}"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+          <li><a href="{{ url_for('scan') }}"><i class="fas fa-magnifying-glass"></i> New Scan</a></li>
+          <li><a href="{{ url_for('report') }}"><i class="fas fa-file-alt"></i> Reports</a></li>
+
+          <li class="welcome">Welcome, {{ session['username'] }}</li>
+          <li><a href="{{ url_for('logout') }}" class="logout-btn">Logout</a></li>
+        {% else %}
+          <li><a href="{{ url_for('login') }}">Login</a></li>
+          <li><a href="{{ url_for('register') }}" class="register-btn">Register</a></li>
+        {% endif %}
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+  {% block content %}{% endblock %}
+
+  <footer>
+    <p>© 2025 CSPM Analyzer. Securing your cloud infrastructure.</p>
+  </footer>
+<script>
+  window.addEventListener('load', () => document.body.classList.add('loaded'));
+</script>
+
+</body>
+</html>

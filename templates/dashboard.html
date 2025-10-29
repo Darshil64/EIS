@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="dashboard-container">
+  <h1>Welcome back, <span class="highlight">{{ username }}</span></h1>
+  <p>Monitor your cloud security posture</p>
+
+  <div class="dashboard-cards">
+    <div class="card">
+      <h3>Compliance Score</h3>
+      <h1 class="score">92%</h1>
+      <p><span class="trend">↑ +4%</span> from last scan</p>
+    </div>
+    <div class="card warning">
+      <h3>High Risks</h3>
+      <h1 class="high">2</h1>
+      <p>Requires immediate attention</p>
+    </div>
+    <div class="card neutral">
+      <h3>Total Scans</h3>
+      <h1>3</h1>
+      <p>Last 30 days</p>
+    </div>
+  </div>
+
+  <div class="table-section">
+    <div class="table-header">
+      <div>
+        <h2>Recent Scan History</h2>
+        <p>View your cloud security assessments</p>
+      </div>
+      <button class="new-scan-btn" onclick="window.location.href='{{ url_for('scan') }}'">New Scan</button>
+    </div>
+
+    <table class="scan-table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Score</th>
+          <th>High</th>
+          <th>Medium</th>
+          <th>Low</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for scan in scans %}
+        <tr>
+          <td>{{ scan.date }}</td>
+          <td class="green">{{ scan.score }}%</td>
+          <td class="red">{{ scan.high }}</td>
+          <td class="yellow">{{ scan.medium }}</td>
+          <td class="blue">{{ scan.low }}</td>
+          <td><span class="status completed">completed</span></td>
+          <td><a href="{{ url_for('report', scan_id=scan.id) }}" class="view-link">View Report</a></td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" style="text-align:center; color:#888;">No scans found</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

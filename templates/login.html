@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="auth-container">
+  <div class="auth-logo">
+    <i class="shield-icon"></i>
+  </div>
+  <h2>Welcome Back</h2>
+  <p>Sign in to your CSPM account</p>
+
+  <div class="auth-card">
+    <h3>Login</h3>
+    <p>Enter your credentials to access your dashboard</p>
+
+    <form method="POST">
+      <label>Username</label>
+      <input type="text" name="username" placeholder="Enter your username" required>
+
+      <label>Password</label>
+      <input type="password" name="password" placeholder="Enter your password" required>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p class="auth-link">Don't have an account?
+      <a href="{{ url_for('register') }}">Register here</a>
+    </p>
+  </div>
+</div>
+{% endblock %}
